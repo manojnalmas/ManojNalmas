@@ -1,5 +1,6 @@
-const CACHE_NAME = 'portfolio-cache-v1'
-const urlsToCache = ['/', '/index.html', '/manifest.json']
+const CACHE_NAME = 'portfolio-cache-v2'
+const scope = self.registration.scope
+const urlsToCache = [scope, new URL('index.html', scope).href, new URL('manifest.json', scope).href]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)))
@@ -15,6 +16,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request).catch(() =>
+      caches.match(event.request).then((cached) => cached || Response.error())
+    )
   )
 })

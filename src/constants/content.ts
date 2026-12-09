@@ -51,7 +51,7 @@ export const projects = [
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/manojnalmas/fresh-mart.git',
     liveDemo: 'https://manojnalmas.github.io/fresh-mart/',
-    coverImage: '/fresh-mart-cover.svg',
+    coverImage: `${import.meta.env.BASE_URL}fresh-mart-cover.svg`,
   },
   {
     title: 'LearnHub',
@@ -59,7 +59,7 @@ export const projects = [
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/manojnalmas/LearnHub.git',
     liveDemo: 'https://manojnalmas.github.io/LearnHub/',
-    coverImage: '/learnhub-cover.svg',
+    coverImage: `${import.meta.env.BASE_URL}learnhub-cover.svg`,
   },
 ]
 
